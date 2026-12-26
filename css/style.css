@@ -60,6 +60,7 @@ h1{font-size:clamp(2.1rem,4.9vw,4rem);line-height:1.25}
 .route{align-self:center;line-height:1.35}
 .route strong{display:block;font:400 1.7rem/1.3 var(--display);color:var(--gold)}
 .plinth label{display:grid;gap:.15rem;font-size:1rem;min-width:0}
+.plinth [hidden]{display:none}
 .plinth input,.plinth select{color-scheme:light;width:100%;height:50px;padding:0 .7rem;border:0;border-radius:6px;background:var(--white);color:#17233b;font:400 1.0625rem var(--body)}
 
 .work{padding:clamp(3.5rem,8vw,6rem) 0}
@@ -192,7 +193,7 @@ footer{background:var(--navy);color:var(--white);padding:clamp(2.75rem,6vw,4.5re
  .arcade .name,.arcade :checked~.name{font-size:clamp(.88rem,4vw,1rem);padding-inline:0}
  .plinth{grid-template-columns:1fr 1fr;padding:1rem}
  .route,.plinth .btn{grid-column:1/-1}
- .plinth .pax{grid-column:auto}.plinth label:first-of-type{grid-column:1/-1}
+ .plinth .pax{grid-column:auto}.plinth :is(.city,.date){grid-column:1/-1}
  .route strong{display:inline}
  .work ol{grid-template-columns:1fr}
  .work li{padding:0 0 1.75rem 4rem}
@@ -200,7 +201,7 @@ footer{background:var(--navy);color:var(--white);padding:clamp(2.75rem,6vw,4.5re
  .rows article{grid-template-columns:1fr}.rows a{justify-self:start}
  .places{grid-auto-rows:190px;gap:.6rem}.places b,.places .big b{font-size:1.25rem}.places span{padding:2rem .8rem .6rem}.places i{font-size:1rem;line-height:1.35;display:block}
  .package-list,.why ul{grid-template-columns:minmax(0,1fr)}
- .planner{grid-template-columns:1fr 1fr}.planner label:first-of-type{grid-column:auto}
+ .planner{grid-template-columns:1fr 1fr}
  .dock a:first-child{display:grid}.dock a+a{position:static;padding:0;border-radius:0;box-shadow:none}
  .inside dl{grid-template-columns:1fr;gap:.4rem}.inside dl div{display:flex;gap:.6rem;justify-content:space-between}
  dialog img{height:190px}
@@ -232,9 +233,21 @@ footer{background:var(--navy);color:var(--white);padding:clamp(2.75rem,6vw,4.5re
  body{font-size:1.0625rem;line-height:1.55}
  h2{font-size:1.65rem}
  h3{font-size:1.25rem}
- .hero{padding-top:1.25rem}
+ :root{--gutter:20px}
+ .top{gap:.25rem;padding-block:.5rem}
+ .brand{gap:.65rem}.brand img{width:50px}.brand b{text-wrap:balance}
+ .top>.lang{border-color:transparent}
+ #menu{margin-right:-11px}
+ .hero{padding-top:2.25rem}
  h1{font-size:clamp(1.75rem,8.2vw,2.2rem)}
- .intro{margin-bottom:1rem;gap:.35rem}
+ .intro{margin-bottom:1.75rem;gap:.8rem}
+ /* One row of arches that swipes sideways; the cut-off arch shows there are more */
+ .arcade{position:relative;width:100%;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(104px,31vw,150px);gap:.75rem;padding:6px var(--gutter) 1.75rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--gutter);scroll-behavior:smooth;scrollbar-width:none}
+ .arcade::-webkit-scrollbar{display:none}
+ .arcade label{scroll-snap-align:start}
+ .arcade .name,.arcade :checked~.name{font-size:1.0625rem;padding-block:.35rem}
+ #enquiry .plinth{gap:1.1rem .9rem;padding:1.4rem 1.25rem 1.5rem}
+ .plinth label{gap:.35rem}
  .intro p,.head p,address p{font-size:1.0625rem}
  .work,.nepal,.packages,.contact{padding-block:2.75rem}
  .work ol{margin-top:1.75rem}
@@ -291,10 +304,16 @@ footer{background:var(--navy);color:var(--white);padding:clamp(2.75rem,6vw,4.5re
  html{scroll-padding-top:12px}
  .dock a{min-height:46px}
 }
+/* Flying inside Nepal adds a city field, so the route moves to its own row */
+@media(min-width:861px){
+ .plinth:has(.city:not([hidden])){grid-template-columns:1.1fr minmax(162px,1fr) 1fr .7fr auto}
+ .plinth:has(.city:not([hidden])) .route{grid-column:1/-1}
+ .plinth:has(.city:not([hidden])) .route strong{display:inline}
+}
 /* On load the arches rise once from the enquiry bar */
 @media(min-width:861px) and (prefers-reduced-motion:no-preference){
  .arcade.enter label{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*45ms)}
  .arcade label:nth-of-type(2){--i:1} .arcade label:nth-of-type(3){--i:2} .arcade label:nth-of-type(4){--i:3} .arcade label:nth-of-type(5){--i:4} .arcade label:nth-of-type(6){--i:5} .arcade label:nth-of-type(7){--i:6} .arcade label:nth-of-type(8){--i:7}
  @keyframes rise{from{transform:translateY(100%)}}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html,.arcade{scroll-behavior:auto}}

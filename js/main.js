@@ -31,24 +31,45 @@
   const t = (pair) => pair[lang === 'ne' ? 0 : 1];
   const rupees = (n) => `${t(['रु.', 'Rs'])} ${n.toLocaleString('en-IN')}`;
   const waLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
-  const send = (lines) => window.open(waLink(lines.filter(Boolean).join('\n')), '_blank', 'noopener');
-  const line = (label, value) => (value ? `${t(label)}: ${value}` : '');
+  // A message is a greeting, the details and a closing line, with a blank line between. *Stars* are bold in WhatsApp.
+  const compose = (greeting, details, closing) => [greeting, details.filter(Boolean).join('\n'), closing].filter(Boolean).join('\n\n');
+  const send = (...parts) => window.open(waLink(compose(...parts)), '_blank', 'noopener');
+  const line = (label, value) => (value ? `*${t(label)}:* ${value}` : '');
+  const niceDate = (iso) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    return `${d} ${t(MONTHS[m - 1])} ${y}`;
+  };
 
   /* Flight enquiry */
   const form = $('#enquiry');
   const picked = () => form.querySelector('[name=to]:checked').closest('label').querySelector('.name');
-  const showDestination = () => { $('#dest').textContent = (lang === 'en' && picked().dataset.routeEn) || picked().textContent; };
-  form.addEventListener('change', showDestination);
+  const city = $('#city');
+  const cityName = () => (!city.disabled && city.value ? city.selectedOptions[0].textContent : '');
+  // The city list only applies to flights inside Nepal; disabled fields are not required or sent.
+  const showDestination = () => {
+    const inNepal = form.querySelector('[name=to]:checked').value === 'nepal';
+    $('#city-field').hidden = !inNepal;
+    city.disabled = !inNepal;
+    $('#dest').textContent = (city.value !== 'other' && cityName()) || (lang === 'en' && picked().dataset.routeEn) || picked().textContent;
+  };
+  form.addEventListener('change', (e) => {
+    showDestination();
+    if (e.target.name !== 'to') return;
+    // On phones the arches are a swipeable row: bring the chosen one to the middle.
+    const row = $('.arcade');
+    const arch = e.target.closest('label');
+    row.scrollTo({ left: arch.offsetLeft - (row.clientWidth - arch.offsetWidth) / 2 });
+  });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const d = new FormData(form);
-    send([
-      t(['नमस्ते, हवाई टिकटको भाडा सोध्नु थियो।', 'Namaste, I would like a fare for a flight.']),
-      line(['गन्तव्य', 'Destination'], picked().textContent),
-      line(['मिति', 'Date'], d.get('date') || t(['मिलाउन सकिन्छ', 'Flexible'])),
+    const to = d.get('city') === 'other' ? t(['नेपालको अर्को सहर', 'another city in Nepal']) : cityName() || picked().textContent;
+    send(t(['नमस्ते, हवाई टिकटको भाडा सोध्नु थियो।', 'Namaste, I would like to know the fare for a flight.']), [
+      line(['रुट', 'Route'], t([`जनकपुरबाट ${to}`, `Janakpur to ${to}`])),
+      line(['मिति', 'Date'], d.get('date') ? niceDate(d.get('date')) : t(['अझै तय छैन', 'Not decided yet'])),
       line(['यात्रा', 'Trip'], d.get('trip') === 'return' ? t(['जाने र फर्कने', 'Return']) : t(['जाने मात्र', 'One way'])),
       line(['यात्रु संख्या', 'Travellers'], d.get('pax')),
-    ]);
+    ], t(['कृपया भाडा र उपलब्ध उडानबारे जानकारी दिनुहोस्। धन्यवाद।', 'Please send me the fare and available flights. Thank you.']));
   });
 
   /* Destinations, packages and their details */
@@ -94,7 +115,10 @@
       image: p.id, name: t(p.name),
       body: `<p>${t(p.line)}</p><dl><div><dt>${t(['उचाइ', 'Altitude'])}</dt><dd>${p.altitude}</dd></div><div><dt>${t(['राम्रो समय', 'Best time'])}</dt><dd>${t(p.season)}</dd></div><div><dt>${t(['चाहिने समय', 'Time needed'])}</dt><dd>${t(p.days)}</dd></div></dl>
         <h3>${t(['हेर्ने ठाउँ', 'Places to see'])}</h3><ul>${p.see.map((s) => `<li>${t(s)}</li>`).join('')}</ul>`,
-      text: `${t(['नमस्ते, यो ठाउँको भ्रमणबारे बुझ्नु थियो', 'Namaste, I would like to plan a trip to'])}: ${t(p.name)}`,
+      text: compose(t(['नमस्ते, यो ठाउँको भ्रमणबारे बुझ्नु थियो।', 'Namaste, I would like to visit this place.']), [
+        line(['ठाउँ', 'Place'], t(p.name)),
+        line(['चाहिने समय', 'Time needed'], t(p.days)),
+      ], t(['कृपया योजना र खर्चबारे जानकारी दिनुहोस्। धन्यवाद।', 'Please send me a plan and the cost. Thank you.'])),
     });
   }
   function openPackage(p) {
@@ -103,7 +127,10 @@
       body: `<p>${t(p.days)}, <strong>${rupees(p.price)}</strong> ${t(['प्रति व्यक्ति', 'per person'])}</p>
         <p class="sample">${t(['यो डेमोका लागि राखिएको नमूना हो। वास्तविक मूल्य र मिति कार्यालयमा सोध्नुहोस्।', 'This is a sample for the demo. Ask the office for real prices and dates.'])}</p>
         <h3>${t(['दिनअनुसारको योजना', 'Day by day'])}</h3><ol>${p.plan.map((s) => `<li>${t(s)}</li>`).join('')}</ol>`,
-      text: `${t(['नमस्ते, यो प्याकेजबारे बुझ्नु थियो', 'Namaste, I am interested in this package'])}: ${t(p.name)} (${t(p.days)})`,
+      text: compose(t(['नमस्ते, यो प्याकेजबारे बुझ्नु थियो।', 'Namaste, I am interested in this package.']), [
+        line(['प्याकेज', 'Package'], t(p.name)),
+        line(['अवधि', 'Length'], t(p.days)),
+      ], t(['कृपया मूल्य र उपलब्ध मितिबारे जानकारी दिनुहोस्। धन्यवाद।', 'Please send me the price and available dates. Thank you.'])),
     });
   }
   $('#filters').addEventListener('click', (e) => {
@@ -129,24 +156,21 @@
   $('#planner').addEventListener('submit', (e) => {
     e.preventDefault();
     const d = new FormData(e.target);
-    send([
-      t(['नमस्ते, भ्रमणको योजना बनाउनु थियो।', 'Namaste, I would like to plan a trip.']),
+    send(t(['नमस्ते, नेपालभित्र भ्रमणको योजना बनाउनु थियो।', 'Namaste, I would like to plan a trip in Nepal.']), [
       line(['ठाउँ', 'Where'], $('#plan-to').selectedOptions[0].textContent),
       line(['महिना', 'When'], $('#plan-month').selectedOptions[0].textContent),
       line(['यात्रु संख्या', 'Travellers'], d.get('pax')),
       line(['फोन', 'Phone'], d.get('phone').trim()),
-    ]);
+    ], t(['कृपया योजना र खर्चबारे जानकारी दिनुहोस्। धन्यवाद।', 'Please send me a plan and the cost. Thank you.']));
   });
   $('#message').addEventListener('submit', (e) => {
     e.preventDefault();
     const d = new FormData(e.target);
-    send([
-      t(['नमस्ते।', 'Namaste.']),
+    send(t(['नमस्ते।', 'Namaste.']), [
       line(['नाम', 'Name'], d.get('name').trim()),
       line(['फोन', 'Phone'], d.get('phone').trim()),
       line(['विषय', 'About'], chosen(e.target.elements.topic)),
-      d.get('text').trim(),
-    ]);
+    ], d.get('text').trim());
   });
 
   /* Language, theme and menu */

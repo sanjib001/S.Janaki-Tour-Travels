@@ -56,7 +56,20 @@
   </fieldset>
   <div class="plinth">
     <p class="route" aria-live="polite"><span data-en="Janakpur to">जनकपुरबाट</span> <strong id="dest">कतार</strong></p>
-    <label><span data-en="Travel date">यात्रा मिति</span><input type="date" name="date" id="date"></label>
+    <label class="city" id="city-field" hidden><span data-en="City in Nepal">नेपालको कुन सहर</span><select name="city" id="city" required disabled>
+      <option value="" data-en="Choose a city">सहर छान्नुहोस्</option>
+      <option value="kathmandu" data-en="Kathmandu">काठमाडौं</option>
+      <option value="pokhara" data-en="Pokhara">पोखरा</option>
+      <option value="biratnagar" data-en="Biratnagar">विराटनगर</option>
+      <option value="bhadrapur" data-en="Bhadrapur">भद्रपुर</option>
+      <option value="bharatpur" data-en="Bharatpur (Chitwan)">भरतपुर (चितवन)</option>
+      <option value="bhairahawa" data-en="Bhairahawa (Lumbini)">भैरहवा (लुम्बिनी)</option>
+      <option value="nepalgunj" data-en="Nepalgunj">नेपालगञ्ज</option>
+      <option value="surkhet" data-en="Surkhet">सुर्खेत</option>
+      <option value="dhangadhi" data-en="Dhangadhi">धनगढी</option>
+      <option value="other" data-en="Another city">अर्को सहर</option>
+    </select></label>
+    <label class="date"><span data-en="Travel date">यात्रा मिति</span><input type="date" name="date" id="date"></label>
     <label><span data-en="Trip">यात्रा</span><select name="trip"><option value="one" data-en="One way">जाने मात्र</option><option value="return" data-en="Return">जाने र फर्कने</option></select></label>
     <label class="pax"><span data-en="Travellers">यात्रु संख्या</span><input type="number" name="pax" min="1" max="50" value="1" required inputmode="numeric"></label>
     <button class="btn wa" type="submit" data-en="Ask fare on WhatsApp">WhatsApp मा भाडा सोध्नुहोस्</button>
