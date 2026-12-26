@@ -1,5 +1,5 @@
 /* Page margin: --gutter is the space left and right on small screens, --max the content width on large ones */
-:root{--whatsapp:#25d366;--gutter:10px;--max:1220px;--frame:min(var(--max),100% - 2*var(--gutter));--rani:#930f4e;--rani-deep:#6f0838;--navy:#0b2a5c;--gold:#f8a01c;--mint:#d9ebe3;--ink:#17233b;--white:#fff;
+:root{--whatsapp:var(--rani);--gutter:10px;--max:1220px;--frame:min(var(--max),100% - 2*var(--gutter));--rani:#930f4e;--rani-deep:#6f0838;--navy:#0b2a5c;--gold:#f8a01c;--mint:#d9ebe3;--ink:#17233b;--white:#fff;
 /* Young Serif has no Devanagari, so Nepali text falls through to Yatra One */
 --bg:var(--white);--head:var(--navy);--accent:var(--rani);--line:#c9d2e0;--panel:var(--mint);
 --display:"Young Serif","Yatra One",serif;--body:"Mukta","Nirmala UI",sans-serif}
@@ -22,8 +22,8 @@ a{color:var(--accent);text-underline-offset:.2em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:50px;padding:.45rem 1.3rem;border:0;border-radius:6px;font:700 1.0625rem/1.3 var(--body);text-decoration:none;cursor:pointer;white-space:nowrap}
 .gold{background:var(--gold);color:var(--navy)}
 .gold:hover{background:#ffb544}
-.wa{background:var(--whatsapp);color:var(--navy)}
-.wa:hover{background:#4be083}
+.wa{background:var(--whatsapp);color:var(--white)}
+.wa:hover{background:#b51a64}
 
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:1.5rem;padding:.45rem max(var(--gutter),calc((100% - var(--max))/2));background:var(--bg)}
 .brand{display:flex;align-items:center;gap:.7rem;margin-right:auto;text-decoration:none;color:var(--head);line-height:1.25}
@@ -166,7 +166,7 @@ footer{background:var(--navy);color:var(--white);padding:clamp(2.75rem,6vw,4.5re
 .foot-social{display:flex;gap:1.5rem}
 
 .dock a:first-child{display:none}
-.dock a+a{position:fixed;right:1.25rem;bottom:1.25rem;z-index:9;padding:.7rem 1.4rem;border-radius:26px;background:var(--whatsapp);color:var(--navy);font-weight:700;text-decoration:none;box-shadow:0 0 0 3px var(--bg)}
+.dock a+a{position:fixed;right:1.25rem;bottom:1.25rem;z-index:9;padding:.7rem 1.4rem;border-radius:26px;background:var(--whatsapp);color:var(--white);font-weight:700;text-decoration:none;box-shadow:0 0 0 3px var(--bg)}
 
 @media(max-width:1180px){
  #menu{display:grid;place-items:center;min-width:44px;padding:0}
@@ -207,7 +207,7 @@ footer{background:var(--navy);color:var(--white);padding:clamp(2.75rem,6vw,4.5re
  .top .lang{font-size:.95rem}.brand small{display:none}
  .dock{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:1fr 1fr}
  .dock a{min-height:58px;display:grid;place-items:center;background:var(--navy);color:var(--white);font-weight:700;text-decoration:none}
- .dock a+a{background:var(--whatsapp);color:var(--navy)}
+ .dock a+a{background:var(--whatsapp);color:var(--white)}
 }
 @media(max-width:400px){
  .package-list article{grid-template-columns:100px minmax(0,1fr)}.arch{height:140px}
