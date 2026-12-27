@@ -40,38 +40,38 @@
 <main id="main">
 <form class="hero" id="enquiry">
   <div class="intro">
-    <h1 data-en="Where are you flying from Janakpur?">जनकपुरबाट कहाँ जाँदै हुनुहुन्छ?</h1>
-    <p data-en="Pick a country and send us your date on WhatsApp. We book the ticket and help with the labour approval too.">देश छान्नुहोस् र मिति WhatsApp मा पठाउनुहोस्। टिकट काट्ने र श्रम स्वीकृति गर्ने काम हामी गरिदिन्छौं।</p>
+    <h1 data-en="Where are you flying?">कहाँ जाँदै हुनुहुन्छ?</h1>
+    <p data-en="Choose your route and date, then send them to us on WhatsApp. We book the ticket and help with the labour approval too.">रुट र मिति छानेर WhatsApp मा पठाउनुहोस्। टिकट काट्ने र श्रम स्वीकृति गर्ने काम हामी गरिदिन्छौं।</p>
   </div>
   <fieldset class="arcade">
-    <legend class="sr" data-en="Destination">गन्तव्य</legend>
-    <label><input type="radio" name="to" value="saudi"><span class="rim"><span class="pane"><img src="images/arch-saudi.webp" width="432" height="600" alt=""></span></span><span class="name" data-en="Saudi">साउदी</span></label>
-    <label><input type="radio" name="to" value="qatar" checked><span class="rim"><span class="pane"><img src="images/arch-qatar.webp" width="432" height="600" alt=""></span></span><span class="name" data-en="Qatar">कतार</span></label>
-    <label><input type="radio" name="to" value="dubai"><span class="rim"><span class="pane"><img src="images/arch-dubai.webp" width="432" height="600" alt=""></span></span><span class="name" data-en="Dubai">दुबई</span></label>
-    <label><input type="radio" name="to" value="kuwait"><span class="rim"><span class="pane"><img src="images/arch-kuwait.webp" width="432" height="600" alt=""></span></span><span class="name" data-en="Kuwait">कुवेत</span></label>
-    <label><input type="radio" name="to" value="oman"><span class="rim"><span class="pane"><img src="images/arch-oman.webp" width="432" height="600" alt=""></span></span><span class="name" data-en="Oman">ओमान</span></label>
-    <label><input type="radio" name="to" value="malaysia"><span class="rim"><span class="pane"><img src="images/arch-malaysia.webp" width="432" height="600" alt=""></span></span><span class="name" data-en="Malaysia">मलेसिया</span></label>
-    <label><input type="radio" name="to" value="australia"><span class="rim"><span class="pane"><img src="images/arch-australia.webp" width="432" height="600" alt=""></span></span><span class="name" data-en="Australia">अस्ट्रेलिया</span></label>
-    <label><input type="radio" name="to" value="nepal"><span class="rim"><span class="pane"><img src="images/arch-nepal.webp" width="432" height="600" alt=""></span></span><span class="name" data-en="In Nepal" data-route-en="a city in Nepal">नेपालभित्र</span></label>
+    <legend class="sr" data-en="Country">देश</legend>
+    <label><input type="radio" name="arch" value="saudi"><span class="rim"><span class="pane"><img src="images/arch-saudi.webp" width="432" height="600" alt=""></span></span><span class="name" data-en="Saudi">साउदी</span></label>
+    <label><input type="radio" name="arch" value="qatar" checked><span class="rim"><span class="pane"><img src="images/arch-qatar.webp" width="432" height="600" alt=""></span></span><span class="name" data-en="Qatar">कतार</span></label>
+    <label><input type="radio" name="arch" value="dubai"><span class="rim"><span class="pane"><img src="images/arch-dubai.webp" width="432" height="600" alt=""></span></span><span class="name" data-en="Dubai">दुबई</span></label>
+    <label><input type="radio" name="arch" value="kuwait"><span class="rim"><span class="pane"><img src="images/arch-kuwait.webp" width="432" height="600" alt=""></span></span><span class="name" data-en="Kuwait">कुवेत</span></label>
+    <label><input type="radio" name="arch" value="oman"><span class="rim"><span class="pane"><img src="images/arch-oman.webp" width="432" height="600" alt=""></span></span><span class="name" data-en="Oman">ओमान</span></label>
+    <label><input type="radio" name="arch" value="malaysia"><span class="rim"><span class="pane"><img src="images/arch-malaysia.webp" width="432" height="600" alt=""></span></span><span class="name" data-en="Malaysia">मलेसिया</span></label>
+    <label><input type="radio" name="arch" value="australia"><span class="rim"><span class="pane"><img src="images/arch-australia.webp" width="432" height="600" alt=""></span></span><span class="name" data-en="Australia">अस्ट्रेलिया</span></label>
+    <label><input type="radio" name="arch" value="nepal"><span class="rim"><span class="pane"><img src="images/arch-nepal.webp" width="432" height="600" alt=""></span></span><span class="name" data-en="In Nepal">नेपालभित्र</span></label>
   </fieldset>
   <div class="plinth">
-    <p class="route" aria-live="polite"><span data-en="Janakpur to">जनकपुरबाट</span> <strong id="dest">कतार</strong></p>
-    <label class="city" id="city-field" hidden><span data-en="City in Nepal">नेपालको कुन सहर</span><select name="city" id="city" required disabled>
-      <option value="" data-en="Choose a city">सहर छान्नुहोस्</option>
-      <option value="kathmandu" data-en="Kathmandu">काठमाडौं</option>
-      <option value="pokhara" data-en="Pokhara">पोखरा</option>
-      <option value="biratnagar" data-en="Biratnagar">विराटनगर</option>
-      <option value="bhadrapur" data-en="Bhadrapur">भद्रपुर</option>
-      <option value="bharatpur" data-en="Bharatpur (Chitwan)">भरतपुर (चितवन)</option>
-      <option value="bhairahawa" data-en="Bhairahawa (Lumbini)">भैरहवा (लुम्बिनी)</option>
-      <option value="nepalgunj" data-en="Nepalgunj">नेपालगञ्ज</option>
-      <option value="surkhet" data-en="Surkhet">सुर्खेत</option>
-      <option value="dhangadhi" data-en="Dhangadhi">धनगढी</option>
-      <option value="other" data-en="Another city">अर्को सहर</option>
-    </select></label>
-    <label class="date"><span data-en="Travel date">यात्रा मिति</span><input type="date" name="date" id="date"></label>
-    <label><span data-en="Trip">यात्रा</span><select name="trip"><option value="one" data-en="One way">जाने मात्र</option><option value="return" data-en="Return">जाने र फर्कने</option></select></label>
-    <label class="pax"><span data-en="Travellers">यात्रु संख्या</span><input type="number" name="pax" min="1" max="50" value="1" required inputmode="numeric"></label>
+    <fieldset class="seg">
+      <legend class="sr" data-en="Flight type">उडानको प्रकार</legend>
+      <label><input type="radio" name="type" value="international" checked><span data-en="International">अन्तर्राष्ट्रिय</span></label>
+      <label><input type="radio" name="type" value="domestic"><span data-en="Domestic">आन्तरिक</span></label>
+    </fieldset>
+    <fieldset class="seg">
+      <legend class="sr" data-en="Trip">यात्रा</legend>
+      <label><input type="radio" name="trip" value="one" checked><span data-en="One way">जाने मात्र</span></label>
+      <label><input type="radio" name="trip" value="return"><span data-en="Round trip">जाने र फर्कने</span></label>
+    </fieldset>
+    <div class="ends">
+      <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19h19v2h-19zM22.07 9.64c-.21-.8-1.04-1.28-1.84-1.06L14.92 10 8.02 3.57l-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 2.59 4.49L21 11.49c.81-.23 1.28-1.05 1.07-1.85z"/></svg><span data-en="From">कहाँबाट</span><select name="from" id="from" required></select></label>
+      <button class="swap" id="swap" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.99 11 3 15l3.99 4v-3H14v-2H6.99zM21 9l-3.99-4v3H10v2h7.01v3z"/></svg><span class="sr" data-en="Swap from and to">कहाँबाट र कहाँसम्म साट्नुहोस्</span></button>
+      <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19h19v2h-19zM19.34 15.85c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 2v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17z"/></svg><span data-en="To">कहाँसम्म</span><select name="to" id="to" required></select></label>
+    </div>
+    <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14z"/></svg><span data-en="Travel date">यात्रा मिति</span><input type="date" name="date" id="date"></label>
+    <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span data-en="Travellers">यात्रु संख्या</span><input type="number" name="pax" min="1" max="50" value="1" required inputmode="numeric"></label>
     <button class="btn wa" type="submit" data-en="Ask fare on WhatsApp">WhatsApp मा भाडा सोध्नुहोस्</button>
   </div>
 </form>

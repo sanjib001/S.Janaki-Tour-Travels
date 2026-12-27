@@ -56,12 +56,30 @@ h1{font-size:clamp(2.1rem,4.9vw,4rem);line-height:1.25}
 .arcade :checked~.rim{background:var(--gold)}
 .arcade :checked~.name{background:var(--gold);color:var(--navy);font-size:1.25rem}
 .arcade label:has(:focus-visible){outline:3px solid var(--white);outline-offset:4px}
-.plinth{width:var(--frame);margin:auto;display:grid;grid-template-columns:1.3fr 1fr 1fr .7fr auto;gap:1rem;align-items:end;padding:1.1rem 1.4rem 1.3rem;background:var(--navy);border-top:6px solid var(--gold)}
-.route{align-self:center;line-height:1.35}
-.route strong{display:block;font:400 1.7rem/1.3 var(--display);color:var(--gold)}
+.plinth{width:var(--frame);margin:auto;display:grid;gap:1rem;align-items:end;padding:1.1rem 1.4rem 1.3rem;background:var(--navy);border-top:6px solid var(--gold)}
 .plinth label{display:grid;gap:.15rem;font-size:1rem;min-width:0}
-.plinth [hidden]{display:none}
 .plinth input,.plinth select{color-scheme:light;width:100%;height:50px;padding:0 .7rem;border:0;border-radius:6px;background:var(--white);color:#17233b;font:400 1.0625rem var(--body)}
+/* Flight enquiry: two switches, then white boxes with an icon, a small label and the control */
+#enquiry .plinth{grid-template-columns:minmax(0,2.5fr) minmax(0,1fr) minmax(0,.75fr) auto;gap:.75rem;align-items:stretch}
+.seg{border:0;min-width:0;display:flex;grid-column:1/2}
+.seg+.seg{grid-column:2/-1;justify-self:end}
+.seg label{position:relative;display:block;flex:1 1 auto;cursor:pointer}
+.seg input{position:absolute;inset:0;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg label>span{display:grid;place-items:center;min-height:46px;padding:.2rem 1.4rem;border:1.5px solid #7f93b8;font-weight:700;line-height:1.3;text-align:center;white-space:nowrap}
+.seg label:first-of-type>span{border-radius:6px 0 0 6px;border-right:0}
+.seg label:last-of-type>span{border-radius:0 6px 6px 0;border-left:0}
+.seg label:hover>span{background:#143d80}
+.seg :checked+span,.seg label:hover :checked+span{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.seg :focus-visible+span{outline:3px solid var(--white);outline-offset:3px}
+.ends{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:.4rem;align-items:center}
+#enquiry .field{grid-template-columns:26px minmax(0,1fr);gap:0 .7rem;align-items:center;padding:.45rem .8rem;border-radius:6px;background:var(--white);color:#17233b}
+.field svg{grid-row:1/3;width:26px;fill:var(--rani)}
+.field span{font-size:.95rem;line-height:1.3;color:#4d5a73}
+#enquiry .field :is(input,select){height:32px;padding:0;border-radius:0;font-weight:600;text-overflow:ellipsis;outline:0}
+.field:has(:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
+.swap{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1.5px solid #7f93b8;border-radius:6px;background:var(--navy);color:var(--white);cursor:pointer}
+.swap:hover{background:#143d80}
+.swap svg{width:24px;fill:currentColor}
 
 .work{padding:clamp(3.5rem,8vw,6rem) 0}
 .head{display:grid;grid-template-columns:1fr auto;gap:.6rem 3rem;align-items:center}
@@ -180,8 +198,9 @@ footer{background:var(--navy);color:var(--white);padding:clamp(2.75rem,6vw,4.5re
  .package-list article{grid-template-columns:130px minmax(0,1fr);gap:1rem}.arch{height:180px}
 }
 @media(max-width:1100px){
- .plinth{grid-template-columns:1.2fr 1fr .7fr auto}
- .route{grid-column:1/-1}.route strong{display:inline}
+ #enquiry .plinth{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto}
+ .seg{grid-column:1/2}.seg+.seg{grid-column:2/-1}
+ .ends{grid-column:1/-1}
 }
 @media(max-width:860px){
  .top{gap:.75rem;padding-block:.35rem}.call{display:none}.brand{gap:.5rem}.brand img{width:54px}.brand b{font-size:clamp(.95rem,4.2vw,1.1rem)}.brand span{min-width:0}.lang{padding:0 .55rem}
@@ -192,9 +211,10 @@ footer{background:var(--navy);color:var(--white);padding:clamp(2.75rem,6vw,4.5re
  .arcade label,.arcade label:has(:checked){height:auto;aspect-ratio:.68}
  .arcade .name,.arcade :checked~.name{font-size:clamp(.88rem,4vw,1rem);padding-inline:0}
  .plinth{grid-template-columns:1fr 1fr;padding:1rem}
- .route,.plinth .btn{grid-column:1/-1}
- .plinth .pax{grid-column:auto}.plinth :is(.city,.date){grid-column:1/-1}
- .route strong{display:inline}
+ .plinth .btn{grid-column:1/-1}
+ #enquiry .plinth{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .seg+.seg{justify-self:stretch}
+ .seg label{flex:1 1 0}.seg label>span{padding-inline:.4rem}
  .work ol{grid-template-columns:1fr}
  .work li{padding:0 0 1.75rem 4rem}
  .work li:after{top:44px;bottom:0;left:21px;right:auto;border-top:0;border-left:3px dashed var(--gold)}
@@ -246,7 +266,13 @@ footer{background:var(--navy);color:var(--white);padding:clamp(2.75rem,6vw,4.5re
  .arcade::-webkit-scrollbar{display:none}
  .arcade label{scroll-snap-align:start}
  .arcade .name,.arcade :checked~.name{font-size:1.0625rem;padding-block:.35rem}
- #enquiry .plinth{gap:1.1rem .9rem;padding:1.4rem 1.25rem 1.5rem}
+ #enquiry .plinth{grid-template-columns:minmax(0,1fr);gap:.6rem;padding:1.25rem 1rem}
+ .seg,.seg+.seg{grid-column:1/-1}
+ .ends{grid-template-columns:minmax(0,1fr);gap:.6rem}
+ /* The swap button sits over the seam between From and To, as on booking sites */
+ #enquiry .ends .field{padding-right:4.25rem}
+ .swap{position:absolute;right:.75rem;top:calc(50% - 22px);background:var(--white);color:var(--rani);border-color:#a9b5ca}
+ .swap:hover{background:var(--mint)}.swap svg{transform:rotate(90deg)}
  .plinth label{gap:.35rem}
  .intro p,.head p,address p{font-size:1.0625rem}
  .work,.nepal,.packages,.contact{padding-block:2.75rem}
@@ -303,12 +329,6 @@ footer{background:var(--navy);color:var(--white);padding:clamp(2.75rem,6vw,4.5re
  .top{position:static}
  html{scroll-padding-top:12px}
  .dock a{min-height:46px}
-}
-/* Flying inside Nepal adds a city field, so the route moves to its own row */
-@media(min-width:861px){
- .plinth:has(.city:not([hidden])){grid-template-columns:1.1fr minmax(162px,1fr) 1fr .7fr auto}
- .plinth:has(.city:not([hidden])) .route{grid-column:1/-1}
- .plinth:has(.city:not([hidden])) .route strong{display:inline}
 }
 /* On load the arches rise once from the enquiry bar */
 @media(min-width:861px) and (prefers-reduced-motion:no-preference){

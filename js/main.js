@@ -42,32 +42,77 @@
 
   /* Flight enquiry */
   const form = $('#enquiry');
-  const picked = () => form.querySelector('[name=to]:checked').closest('label').querySelector('.name');
-  const city = $('#city');
-  const cityName = () => (!city.disabled && city.value ? city.selectedOptions[0].textContent : '');
-  // The city list only applies to flights inside Nepal; disabled fields are not required or sent.
-  const showDestination = () => {
-    const inNepal = form.querySelector('[name=to]:checked').value === 'nepal';
-    $('#city-field').hidden = !inNepal;
-    city.disabled = !inNepal;
-    $('#dest').textContent = (city.value !== 'other' && cityName()) || (lang === 'en' && picked().dataset.routeEn) || picked().textContent;
-  };
-  form.addEventListener('change', (e) => {
-    showDestination();
-    if (e.target.name !== 'to') return;
-    // On phones the arches are a swipeable row: bring the chosen one to the middle.
+  const from = $('#from');
+  const to = $('#to');
+  const isAbroad = (id) => COUNTRIES.some(([c]) => c === id);
+  const route = { type: 'international', from: 'janakpur', to: 'qatar' };
+  let lastCountry = 'qatar';
+
+  function showRoute() {
+    const options = (list) => list.map(([id, name]) => `<option value="${id}">${t(name)}</option>`).join('');
+    const group = (name, list) => `<optgroup label="${t(name)}">${options(list)}</optgroup>`;
+    const domestic = route.type === 'domestic';
+    const blank = `<option value="">${domestic ? t(['सहर छान्नुहोस्', 'Choose a city']) : t(['ठाउँ छान्नुहोस्', 'Choose a place'])}</option>`;
+    const nepal = group(['नेपाल', 'Nepal'], CITIES);
+    const abroad = group(['विदेश', 'Abroad'], COUNTRIES);
+    from.innerHTML = blank + (domestic ? options(CITIES) : nepal + abroad);
+    to.innerHTML = blank + (domestic ? options(CITIES) : abroad + nepal);
+    from.value = route.from;
+    to.value = route.to;
+    form.querySelector(`[name=type][value=${route.type}]`).checked = true;
+
+    // The lit arch is the country being flown to, or from on the way home.
+    const country = [route.to, route.from].find(isAbroad);
+    if (country) lastCountry = country;
+    const lit = domestic ? 'nepal' : country;
+    $$('[name=arch]').forEach((a) => { a.checked = a.value === lit; });
+  }
+  // On phones the arches are a swipeable row: bring the chosen one to the middle.
+  function centreArch() {
+    const arch = $('[name=arch]:checked')?.closest('label');
     const row = $('.arcade');
-    const arch = e.target.closest('label');
-    row.scrollTo({ left: arch.offsetLeft - (row.clientWidth - arch.offsetWidth) / 2 });
+    if (arch) row.scrollTo({ left: arch.offsetLeft - (row.clientWidth - arch.offsetWidth) / 2 });
+  }
+  function setType(type) {
+    if (type === route.type) return;
+    const city = [route.from, route.to].find((id) => id && !isAbroad(id)) || 'janakpur';
+    Object.assign(route, { type, from: city, to: type === 'domestic' ? '' : lastCountry });
+  }
+  function pickArch(id) {
+    if (id === 'nepal') { setType('domestic'); return; }
+    setType('international');
+    const goingHome = isAbroad(route.from) && !isAbroad(route.to);
+    route[goingHome ? 'from' : 'to'] = id;
+    if (route.from === route.to) route.from = 'janakpur';
+  }
+  function pickEnd(end, id) {
+    const other = end === 'from' ? 'to' : 'from';
+    route[end] = id;
+    // Clear the other end if the two no longer make a route of this type.
+    const bothInNepal = route.type === 'international' && id && !isAbroad(id) && !isAbroad(route[other]);
+    if (id === route[other] || bothInNepal) route[other] = '';
+  }
+  form.addEventListener('change', ({ target }) => {
+    if (target.name === 'type') setType(target.value);
+    else if (target.name === 'arch') pickArch(target.value);
+    else if (target === from || target === to) pickEnd(target.name, target.value);
+    else return;
+    showRoute();
+    centreArch();
+  });
+  $('#swap').addEventListener('click', () => {
+    [route.from, route.to] = [route.to, route.from];
+    showRoute();
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const d = new FormData(form);
-    const to = d.get('city') === 'other' ? t(['नेपालको अर्को सहर', 'another city in Nepal']) : cityName() || picked().textContent;
     send(t(['नमस्ते, हवाई टिकटको भाडा सोध्नु थियो।', 'Namaste, I would like to know the fare for a flight.']), [
-      line(['रुट', 'Route'], t([`जनकपुरबाट ${to}`, `Janakpur to ${to}`])),
+      line(['उडान', 'Flight'], route.type === 'domestic' ? t(['आन्तरिक', 'Domestic']) : t(['अन्तर्राष्ट्रिय', 'International'])),
+      line(['कहाँबाट', 'From'], from.selectedOptions[0].textContent),
+      line(['कहाँसम्म', 'To'], to.selectedOptions[0].textContent),
       line(['मिति', 'Date'], d.get('date') ? niceDate(d.get('date')) : t(['अझै तय छैन', 'Not decided yet'])),
-      line(['यात्रा', 'Trip'], d.get('trip') === 'return' ? t(['जाने र फर्कने', 'Return']) : t(['जाने मात्र', 'One way'])),
+      line(['यात्रा', 'Trip'], d.get('trip') === 'return' ? t(['जाने र फर्कने', 'Round trip']) : t(['जाने मात्र', 'One way'])),
       line(['यात्रु संख्या', 'Travellers'], d.get('pax')),
     ], t(['कृपया भाडा र उपलब्ध उडानबारे जानकारी दिनुहोस्। धन्यवाद।', 'Please send me the fare and available flights. Thank you.']));
   });
@@ -190,7 +235,7 @@
       a.target = '_blank';
       a.rel = 'noopener';
     });
-    showDestination();
+    showRoute();
     renderPlaces();
     renderPackages();
     renderPlanner();

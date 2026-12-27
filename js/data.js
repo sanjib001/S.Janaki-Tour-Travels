@@ -27,6 +27,31 @@ const PLACES = [
     see: [['रारा तालको किनार', 'The lake shore'], ['मुर्मा टप', 'Murma Top'], ['रारा राष्ट्रिय निकुञ्ज', 'Rara National Park']] },
 ];
 
+// Places offered in the From and To lists. Country ids match the arch pictures in index.html.
+const CITIES = [
+  ['janakpur', ['जनकपुर', 'Janakpur']],
+  ['kathmandu', ['काठमाडौं', 'Kathmandu']],
+  ['pokhara', ['पोखरा', 'Pokhara']],
+  ['biratnagar', ['विराटनगर', 'Biratnagar']],
+  ['bhadrapur', ['भद्रपुर', 'Bhadrapur']],
+  ['bharatpur', ['भरतपुर (चितवन)', 'Bharatpur (Chitwan)']],
+  ['bhairahawa', ['भैरहवा (लुम्बिनी)', 'Bhairahawa (Lumbini)']],
+  ['nepalgunj', ['नेपालगञ्ज', 'Nepalgunj']],
+  ['surkhet', ['सुर्खेत', 'Surkhet']],
+  ['dhangadhi', ['धनगढी', 'Dhangadhi']],
+  ['other-city', ['नेपालको अर्को सहर', 'Another city in Nepal']],
+];
+const COUNTRIES = [
+  ['saudi', ['साउदी', 'Saudi']],
+  ['qatar', ['कतार', 'Qatar']],
+  ['dubai', ['दुबई', 'Dubai']],
+  ['kuwait', ['कुवेत', 'Kuwait']],
+  ['oman', ['ओमान', 'Oman']],
+  ['malaysia', ['मलेसिया', 'Malaysia']],
+  ['australia', ['अस्ट्रेलिया', 'Australia']],
+  ['other-country', ['अर्को देश', 'Another country']],
+];
+
 const TYPES = [
   ['all', ['सबै', 'All']],
   ['pilgrimage', ['तीर्थयात्रा', 'Pilgrimage']],
